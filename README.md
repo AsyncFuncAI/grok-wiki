@@ -14,11 +14,11 @@ Grok-Wiki is a desktop app powered by local CLI agents that turns GitHub reposit
 
 ## Download
 
-**Latest release:** [Grok-Wiki 0.0.37](https://github.com/AsyncFuncAI/grok-wiki/releases/latest)
+**Latest release:** [Grok-Wiki 0.0.38](https://github.com/AsyncFuncAI/grok-wiki/releases/latest)
 
 | Platform | Download |
 |----------|----------|
-| macOS Apple Silicon | [Grok-Wiki_0.0.37_aarch64.dmg](https://github.com/AsyncFuncAI/grok-wiki/releases/download/0.0.37/Grok-Wiki_0.0.37_aarch64.dmg) |
+| macOS Apple Silicon | [Grok-Wiki_0.0.38_aarch64.dmg](https://github.com/AsyncFuncAI/grok-wiki/releases/download/0.0.38/Grok-Wiki_0.0.38_aarch64.dmg) |
 
 ## Requirements
 
@@ -54,6 +54,13 @@ Grok-Wiki can run with any supported local CLI agent:
 - Antigravity CLI: install with `curl -fsSL https://antigravity.google/cli/install.sh | bash`, then run `agy` once and complete Google Sign-In if prompted
 
 ## Changelog
+
+### 0.0.38
+- Prevents redundant high-frequency Ask and Wiki stream events from driving long-running desktop memory growth while preserving live output and durable run history
+- Coalesces and bounds detached reconnect event backlogs per run so interrupted persistence cannot grow without limit or block unrelated runs
+- Streams native terminal output as ordered incremental chunks with bounded retained history and duplicate/out-of-order protection
+- Reduces idle Wiki and Ask refresh work with adaptive backoff and immediate refresh when activity resumes
+- Signed and notarized macOS Apple Silicon DMG plus Tauri updater artifacts
 
 ### 0.0.37
 - Adds Korean as a complete desktop interface language alongside English, Japanese, and Simplified Chinese
