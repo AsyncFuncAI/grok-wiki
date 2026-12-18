@@ -14,11 +14,11 @@ Grok-Wiki is a desktop app powered by local CLI agents that turns GitHub reposit
 
 ## Download
 
-**Latest release:** [Grok-Wiki 0.0.38](https://github.com/AsyncFuncAI/grok-wiki/releases/latest)
+**Latest release:** [Grok-Wiki 0.0.39](https://github.com/AsyncFuncAI/grok-wiki/releases/latest)
 
 | Platform | Download |
 |----------|----------|
-| macOS Apple Silicon | [Grok-Wiki_0.0.38_aarch64.dmg](https://github.com/AsyncFuncAI/grok-wiki/releases/download/0.0.38/Grok-Wiki_0.0.38_aarch64.dmg) |
+| macOS Apple Silicon | [Grok-Wiki_0.0.39_aarch64.dmg](https://github.com/AsyncFuncAI/grok-wiki/releases/download/0.0.39/Grok-Wiki_0.0.39_aarch64.dmg) |
 
 ## Requirements
 
@@ -54,6 +54,12 @@ Grok-Wiki can run with any supported local CLI agent:
 - Antigravity CLI: install with `curl -fsSL https://antigravity.google/cli/install.sh | bash`, then run `agy` once and complete Google Sign-In if prompted
 
 ## Changelog
+
+### 0.0.39
+- Antigravity CLI now writes Wiki and Docs pages as a parallel swarm of page agents, four at a time by default, instead of one page at a time
+- Keeps each Antigravity page agent in its own isolated checkout and Antigravity conversation, with failed pages still retried by the existing recovery pass
+- Honors an explicit page concurrency for Antigravity up to the shared ten-agent ceiling; set `RLM_WIKI_ANTIGRAVITY_PAGE_CONCURRENCY=1` to keep serial runs
+- Signed and notarized macOS Apple Silicon DMG plus Tauri updater artifacts
 
 ### 0.0.38
 - Prevents redundant high-frequency Ask and Wiki stream events from driving long-running desktop memory growth while preserving live output and durable run history
